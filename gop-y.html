@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góp ý - GIS Quốc Oai</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- ArcGIS for mini map -->
+  <link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css" />
+  <script src="https://js.arcgis.com/4.28/"></script>
+  <style>
+    .gop-y-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      height: calc(100vh - 70px);
+    }
+    .gop-y-left {
+      padding: 36px 40px;
+      overflow-y: auto;
+      background: white;
+      border-right: 1px solid var(--border);
+    }
+    .gop-y-right {
+      position: relative;
+    }
+    #mini-map { width: 100%; height: 100%; }
+    .area-table {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      font-size: 12px;
+      overflow: hidden;
+    }
+    .area-table table { border-collapse: collapse; }
+    .area-table th {
+      background: var(--primary);
+      color: white;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 11px;
+    }
+    .area-table td { padding: 6px 12px; border-bottom: 1px solid #eee; }
+    .area-table tr:last-child td { border-bottom: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-logo"><div class="header-logo-placeholder">🏛</div></div>
+    <div class="header-title">
+      <h1>Hệ thống thông tin quy hoạch</h1>
+      <h2>Xã Quốc Oai – Thành phố Hà Nội</h2>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a class="nav-link" href="index.html">Trang chủ</a>
+    <a class="nav-link" href="ban-do.html">Bản đồ</a>
+    <a class="nav-link" href="van-ban.html">Văn bản</a>
+    <a class="nav-link active" href="gop-y.html">Góp ý</a>
+    <div class="nav-dropdown">
+      <span class="nav-link">Giới thiệu ▾</span>
+      <div class="dropdown-menu">
+        <a href="gioi-thieu.html">Giới thiệu chung</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="gop-y-layout">
+  <div class="gop-y-left">
+    <div class="page-title" style="display:block;">✉ Góp ý</div>
+
+    <div class="contact-info">
+      <h3>ỦY BAN NHÂN DÂN XÃ QUỐC OAI – THÀNH PHỐ HÀ NỘI</h3>
+      <p><strong>Địa chỉ:</strong> Xã Quốc Oai, huyện Quốc Oai, Thành phố Hà Nội</p>
+      <p><strong>Điện thoại:</strong> <a href="tel:02433840101">(024) 3384 0101</a></p>
+      <p><strong>Email:</strong> <a href="mailto:quocoai@hanoi.gov.vn">quocoai@hanoi.gov.vn</a></p>
+      <p><strong>Website:</strong> <a href="https://quocoai.hanoi.gov.vn" target="_blank">quocoai.hanoi.gov.vn</a></p>
+    </div>
+
+    <form id="contact-form" onsubmit="submitContactForm(event)">
+      <div class="contact-form">
+        <label>Họ tên *</label>
+        <input type="text" id="contact-name" placeholder="Họ tên" required />
+
+        <label>Số điện thoại *</label>
+        <input type="tel" id="contact-phone" placeholder="Số điện thoại" required />
+
+        <label>Email *</label>
+        <input type="email" id="contact-email" placeholder="Email" required />
+
+        <label>Nội dung *</label>
+        <textarea id="contact-content" placeholder="Nội dung góp ý..." required></textarea>
+
+        <button type="submit" class="btn-submit">Gửi</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="gop-y-right">
+    <div id="mini-map"></div>
+    <div class="area-table">
+      <table>
+        <tr>
+          <th>TT</th>
+          <th>Đơn vị hành chính</th>
+          <th>Diện tích (km²)</th>
+        </tr>
+        <tr><td>1</td><td>Xã Quốc Oai</td><td>12.8</td></tr>
+        <tr><td>2</td><td>Thôn An Lạc</td><td>2.4</td></tr>
+        <tr><td>3</td><td>Thôn Bình An</td><td>3.1</td></tr>
+        <tr><td>4</td><td>Thôn Tân Hòa</td><td>2.7</td></tr>
+        <tr><td>5</td><td>Thôn Quang Minh</td><td>4.6</td></tr>
+        <tr><td colspan="2"><strong>Toàn xã</strong></td><td><strong>12.8</strong></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+  require(["esri/Map","esri/views/MapView"], function(Map, MapView) {
+    const m = new Map({ basemap: "streets-navigation-vector" });
+    new MapView({
+      container: "mini-map",
+      map: m,
+      center: [105.6167, 20.9833],
+      zoom: 13,
+      ui: { components: ["zoom"] }
+    });
+  });
+
+  function submitContactForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('contact-name').value.trim();
+    const phone = document.getElementById('contact-phone').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const content = document.getElementById('contact-content').value.trim();
+    if (!name || !phone || !email || !content) {
+      showToast("Vui lòng điền đầy đủ thông tin", "error"); return;
+    }
+    showToast("Góp ý của bạn đã được gửi thành công!");
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

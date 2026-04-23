@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn - GIS Quốc Oai</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-logo"><div class="header-logo-placeholder">🏛</div></div>
+    <div class="header-title">
+      <h1>Hệ thống thông tin quy hoạch</h1>
+      <h2>Xã Quốc Oai – Thành phố Hà Nội</h2>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a class="nav-link" href="index.html">Trang chủ</a>
+    <a class="nav-link" href="ban-do.html">Bản đồ</a>
+    <a class="nav-link" href="van-ban.html">Văn bản</a>
+    <a class="nav-link" href="gop-y.html">Góp ý</a>
+    <div class="nav-dropdown">
+      <span class="nav-link active">Giới thiệu ▾</span>
+      <div class="dropdown-menu">
+        <a href="gioi-thieu.html">Giới thiệu chung</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="doc-layout">
+  <nav class="doc-sidebar">
+    <div class="doc-sidebar-title">📖 Hướng dẫn</div>
+    <div class="doc-nav-item active" onclick="showDocSection('hd-chung', this)">Hướng dẫn chung</div>
+    <div class="doc-nav-item" onclick="showDocSection('hd-01', this)">1. Hướng dẫn chung 01</div>
+    <div class="doc-nav-item" onclick="showDocSection('hd-02', this)">2. Hướng dẫn chung 02</div>
+  </nav>
+
+  <div class="doc-content">
+    <div id="hd-chung" class="doc-section">
+      <h2>HƯỚNG DẪN CHUNG</h2>
+      <p>Chào mừng bạn đến với Hệ thống Thông tin GIS xã Quốc Oai, thành phố Hà Nội. Hệ thống này cung cấp thông tin về quy hoạch sử dụng đất và phát triển kinh tế – xã hội của xã trong giai đoạn 2021–2030.</p>
+      
+      <h3>Cách sử dụng bản đồ</h3>
+      <p>Trên trang chủ, bạn sẽ thấy bản đồ tương tác của xã Quốc Oai. Bạn có thể phóng to, thu nhỏ, di chuyển bản đồ bằng chuột hoặc các nút điều khiển ở góc phải màn hình.</p>
+      <p>Để xem các lớp thông tin khác nhau, nhấn vào nút "Lớp bản đồ" (biểu tượng 🗂) ở góc trên trái. Tại đây bạn có thể bật/tắt các lớp dữ liệu như: dữ liệu nền địa lý, thông tin kinh tế – xã hội, quy hoạch đất đai, hạ tầng giao thông...</p>
+      
+      <h3>Các công cụ đo lường</h3>
+      <p>Nhấn nút "Công cụ" (biểu tượng 🔧) để mở bảng công cụ. Tại đây bạn có thể sử dụng các công cụ: đo khoảng cách giữa 2 điểm, đo diện tích một vùng, xác định vị trí hiện tại của bạn, và đánh dấu vị trí trên bản đồ.</p>
+
+      <h3>Tải xuống bản đồ và văn bản</h3>
+      <p>Vào mục "Bản đồ" để xem danh sách các bản đồ quy hoạch. Bạn có thể tải xuống các bản đồ bằng cách nhấn nút "Download". Tương tự, mục "Văn bản" cung cấp các tài liệu pháp lý liên quan đến quy hoạch.</p>
+    </div>
+
+    <div id="hd-01" class="doc-section" style="display:none;">
+      <h2>1. HƯỚNG DẪN SỬ DỤNG BẢN ĐỒ</h2>
+      <h3>Điều hướng bản đồ</h3>
+      <p>Để di chuyển bản đồ: giữ chuột trái và kéo. Để phóng to/thu nhỏ: sử dụng con lăn chuột hoặc nhấn các nút +/- ở góc dưới phải màn hình. Để quay về vị trí mặc định: nhấn phím "Home" hoặc nút "Trung tâm xã" trong thanh công cụ.</p>
+      <h3>Xem thông tin đối tượng</h3>
+      <p>Nhấp vào bất kỳ đối tượng nào trên bản đồ để xem thông tin chi tiết. Cửa sổ thông tin sẽ hiển thị tên, loại đất, diện tích và các thuộc tính khác của đối tượng được chọn.</p>
+      <h3>Tìm kiếm địa điểm</h3>
+      <p>Sử dụng thanh tìm kiếm ở góc trên phải bản đồ để tìm nhanh một địa điểm. Nhập tên thôn, đường hoặc địa danh cụ thể, hệ thống sẽ tự động di chuyển đến vị trí tương ứng.</p>
+    </div>
+
+    <div id="hd-02" class="doc-section" style="display:none;">
+      <h2>2. HƯỚNG DẪN TẢI VÀ SỬ DỤNG DỮ LIỆU</h2>
+      <h3>Tải bản đồ</h3>
+      <p>Vào mục "Bản đồ" từ thanh điều hướng phía trên. Bạn có thể lọc theo nhóm bản đồ bằng cách nhấp vào các thư mục ở thanh bên trái. Để tải xuống, nhấn nút "Download" màu xanh ở góc dưới phải của mỗi thẻ bản đồ.</p>
+      <h3>Tải văn bản pháp lý</h3>
+      <p>Vào mục "Văn bản" từ thanh điều hướng. Sử dụng thanh tìm kiếm hoặc bộ lọc theo danh mục để tìm văn bản cần thiết. Nhấn "Download" để tải file PDF về máy tính của bạn.</p>
+      <h3>Gửi góp ý</h3>
+      <p>Nếu bạn có ý kiến, thắc mắc hoặc phát hiện thông tin không chính xác, hãy sử dụng form "Góp ý" trong mục tương ứng. Điền đầy đủ họ tên, số điện thoại, email và nội dung, sau đó nhấn "Gửi".</p>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  function showDocSection(id, el) {
+    document.querySelectorAll('.doc-section').forEach(s => s.style.display = 'none');
+    document.querySelectorAll('.doc-nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).style.display = 'block';
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>

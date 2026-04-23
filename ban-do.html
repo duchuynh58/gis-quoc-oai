@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ - GIS Quốc Oai</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-logo">
+      <div class="header-logo-placeholder">🏛</div>
+    </div>
+    <div class="header-title">
+      <h1>Hệ thống thông tin quy hoạch</h1>
+      <h2>Xã Quốc Oai – Thành phố Hà Nội</h2>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a class="nav-link" href="index.html">Trang chủ</a>
+    <a class="nav-link active" href="ban-do.html">Bản đồ</a>
+    <a class="nav-link" href="van-ban.html">Văn bản</a>
+    <a class="nav-link" href="gop-y.html">Góp ý</a>
+    <div class="nav-dropdown">
+      <span class="nav-link">Giới thiệu ▾</span>
+      <div class="dropdown-menu">
+        <a href="gioi-thieu.html">Giới thiệu chung</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="page-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" style="padding:20px 0;">
+    <div style="padding:0 16px 16px;">
+      <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm..." id="search-map" oninput="filterMaps()" />
+        <button>🔍</button>
+      </div>
+    </div>
+
+    <div class="file-tree">
+      <div class="folder-item" onclick="filterByGroup(1, this)">
+        <span class="folder-icon">📁</span>
+        1. Nhóm bản đồ hiện trạng phát triển
+      </div>
+      <div class="folder-item" onclick="filterByGroup(2, this)">
+        <span class="folder-icon">📁</span>
+        2. Nhóm bản đồ quy hoạch phát triển
+      </div>
+      <div class="folder-item" onclick="filterByGroup(3, this)">
+        <span class="folder-icon">📁</span>
+        3. Nhóm các bản đồ khác
+      </div>
+      <div class="folder-item" style="color:#1a3c6b;font-weight:600;" onclick="filterByGroup(0, this)">
+        <span class="folder-icon">🗂</span>
+        Tất cả bản đồ
+      </div>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main style="padding:32px 32px;overflow-y:auto;height:calc(100vh - 70px);">
+    <div class="page-title">📍 Bản đồ</div>
+
+    <div class="cards-grid" id="maps-grid">
+
+      <!-- Card 1 -->
+      <div class="card" data-group="2">
+        <div class="card-thumb">🗺</div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ kế hoạch sử dụng đất 2021–2025 xã Quốc Oai</div>
+          <div class="card-meta">Ngày upload: <span>12/09/2022</span></div>
+          <div class="card-meta">Năm thành lập: <span>2021</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>Phân viện Quy hoạch và Thiết kế Nông nghiệp</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:25.000</span>
+          <button class="btn-download" onclick="downloadMap('ke-hoach-su-dung-dat-2021-2025')">Download</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" data-group="2">
+        <div class="card-thumb" style="background:#e8f0fe;font-size:14px;color:#1a3c6b;text-align:center;padding:20px;">
+          <div>
+            <div style="font-weight:700;margin-bottom:6px;">BẢN ĐỒ ĐỊNH HƯỚNG</div>
+            <div>Sử dụng đất đến năm 2050</div>
+            <div style="margin-top:8px;font-size:12px;">Xã Quốc Oai – Hà Nội</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ định hướng sử dụng đất đến năm 2050 xã Quốc Oai</div>
+          <div class="card-meta">Ngày upload: <span>22/09/2021</span></div>
+          <div class="card-meta">Năm thành lập: <span>2021</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>Sở Tài nguyên và Môi trường Hà Nội</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:25.000</span>
+          <button class="btn-download" onclick="downloadMap('dinh-huong-su-dung-dat-2050')">Download</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" data-group="1">
+        <div class="card-thumb" style="background:#fff3e0;font-size:40px;">🏘</div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ hiện trạng sử dụng đất xã Quốc Oai năm 2022</div>
+          <div class="card-meta">Ngày upload: <span>05/01/2023</span></div>
+          <div class="card-meta">Năm thành lập: <span>2022</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>UBND xã Quốc Oai</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:10.000</span>
+          <button class="btn-download" onclick="downloadMap('hien-trang-su-dung-dat-2022')">Download</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card" data-group="2">
+        <div class="card-thumb" style="background:#e8f5e9;font-size:40px;">🌾</div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ quy hoạch nông nghiệp xã Quốc Oai đến năm 2030</div>
+          <div class="card-meta">Ngày upload: <span>10/03/2023</span></div>
+          <div class="card-meta">Năm thành lập: <span>2023</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>Phòng Nông nghiệp huyện Quốc Oai</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:25.000</span>
+          <button class="btn-download" onclick="downloadMap('quy-hoach-nong-nghiep-2030')">Download</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card" data-group="1">
+        <div class="card-thumb" style="background:#e3f2fd;font-size:40px;">🏗</div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ hiện trạng hạ tầng giao thông xã Quốc Oai</div>
+          <div class="card-meta">Ngày upload: <span>20/06/2022</span></div>
+          <div class="card-meta">Năm thành lập: <span>2022</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>Sở GTVT Hà Nội</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:10.000</span>
+          <button class="btn-download" onclick="downloadMap('ha-tang-giao-thong-2022')">Download</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card" data-group="3">
+        <div class="card-thumb" style="background:#fce4ec;font-size:40px;">📊</div>
+        <div class="card-body">
+          <div class="card-title">Bản đồ phân vùng kinh tế xã Quốc Oai</div>
+          <div class="card-meta">Ngày upload: <span>15/04/2021</span></div>
+          <div class="card-meta">Năm thành lập: <span>2020</span></div>
+          <div class="card-meta">Đơn vị thành lập: <span>Viện Quy hoạch Đô thị Hà Nội</span></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-scale">Tỷ lệ: 1:50.000</span>
+          <button class="btn-download" onclick="downloadMap('phan-vung-kinh-te')">Download</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="../js/main.js"></script>
+<script>
+  function filterByGroup(group, el) {
+    document.querySelectorAll('.folder-item').forEach(f => f.style.background = '');
+    if (el) el.style.background = '#e8edf5';
+    
+    document.querySelectorAll('.card').forEach(card => {
+      if (group === 0 || parseInt(card.dataset.group) === group) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function filterMaps() {
+    const q = document.getElementById('search-map').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+      const title = card.querySelector('.card-title').textContent.toLowerCase();
+      card.style.display = title.includes(q) ? 'block' : 'none';
+    });
+  }
+
+  function downloadMap(id) {
+    showToast('Đang chuẩn bị tải bản đồ...');
+    // In production: window.location.href = `/api/download/${id}`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ - GIS Quốc Oai</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- ArcGIS API -->
+  <link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css" />
+  <script src="https://js.arcgis.com/4.28/"></script>
+  <style>
+    body { overflow: hidden; }
+    .map-wrapper {
+      position: relative;
+      width: calc(100vw - 0px);
+      height: calc(100vh - 70px);
+    }
+    /* Right-side floating panel buttons */
+    .map-float-right {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .float-btn {
+      width: 40px; height: 40px;
+      background: white;
+      border: 1px solid #dde3ea;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-size: 19px;
+      color: #1a3c6b;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .float-btn:hover { background: #1a3c6b; color: white; }
+    .float-btn .tooltip {
+      display: none;
+      position: absolute;
+      right: 48px;
+      background: #1a3c6b;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .float-btn:hover .tooltip { display: block; }
+    /* Bottom zoom */
+    .map-zoom-ctrl {
+      position: absolute;
+      right: 12px;
+      bottom: 30px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .zoom-btn {
+      width: 36px; height: 36px;
+      background: white;
+      border: 1px solid #dde3ea;
+      border-radius: 6px;
+      font-size: 22px; font-weight: 300;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+      color: #1a3c6b;
+    }
+    .zoom-btn:hover { background: #1a3c6b; color: white; }
+
+    /* Sidebar panel */
+    .sidebar-panel {
+      position: absolute;
+      top: 0; left: 0;
+      width: 340px;
+      height: 100%;
+      background: white;
+      z-index: 800;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+      overflow-y: auto;
+      display: none;
+    }
+    .sidebar-panel.active { display: block; }
+
+    /* copyright bar */
+    .map-credit {
+      position: absolute;
+      bottom: 0; right: 0;
+      background: rgba(255,255,255,0.85);
+      font-size: 11px;
+      padding: 3px 10px;
+      color: #666;
+      z-index: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-logo">
+      <div class="header-logo-placeholder">🏛</div>
+    </div>
+    <div class="header-title">
+      <h1>Hệ thống thông tin quy hoạch</h1>
+      <h2>Xã Quốc Oai – Thành phố Hà Nội</h2>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a class="nav-link active" href="index.html">Trang chủ</a>
+    <a class="nav-link" href="ban-do.html">Bản đồ</a>
+    <a class="nav-link" href="van-ban.html">Văn bản</a>
+    <a class="nav-link" href="gop-y.html">Góp ý</a>
+    <div class="nav-dropdown">
+      <span class="nav-link">Giới thiệu ▾</span>
+      <div class="dropdown-menu">
+        <a href="gioi-thieu.html">Giới thiệu chung</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- MAP WRAPPER -->
+<div class="map-wrapper">
+
+  <!-- MAP -->
+  <div id="map" style="width:100%;height:100%;"></div>
+
+  <!-- LEFT PANELS TRIGGER BUTTONS (top-left floating) -->
+  <div style="position:absolute;top:12px;left:12px;z-index:700;display:flex;gap:8px;">
+    <button class="float-btn" onclick="togglePanel('panel-layers')" title="Lớp bản đồ">
+      🗂
+      <span class="tooltip">Lớp bản đồ</span>
+    </button>
+    <button class="float-btn" onclick="togglePanel('panel-tools')" title="Công cụ">
+      🔧
+      <span class="tooltip">Công cụ</span>
+    </button>
+  </div>
+
+  <!-- PANEL: LỚP BẢN ĐỒ -->
+  <div id="panel-layers" class="sidebar-panel">
+    <div class="sidebar-header">
+      <h3>🗂 Lớp bản đồ</h3>
+      <button class="close-btn" onclick="closePanel('panel-layers')">✕</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Bản đồ nền</div>
+      <div class="toggle-item">
+        <span class="toggle-label">🗺 Bản đồ Google</span>
+        <label class="toggle-switch">
+          <input type="checkbox" checked onchange="toggleBaseMap('google')">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span class="toggle-label">🛰 Bản đồ vệ tinh</span>
+        <label class="toggle-switch">
+          <input type="checkbox" onchange="toggleBaseMap('satellite')">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Dữ liệu nền địa lý</div>
+      <div class="layer-item"><span class="layer-name">📐 Cơ sở đo đạc</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🗾 Biên giới địa giới</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">⛰ Địa hình</span><span class="layer-expand">⌄</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Dữ liệu các ngành</div>
+      <div class="layer-item"><span class="layer-name">📊 Kinh tế - Xã hội</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🏗 Xây dựng</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🏭 Công thương</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🌾 Nông nghiệp</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🌿 Tài nguyên môi trường</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🎭 Văn hóa, thể thao & du lịch</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">🚌 Giao thông vận tải</span><span class="layer-expand">⌄</span></div>
+      <div class="layer-item"><span class="layer-name">📡 Thông tin & truyền thông</span><span class="layer-expand">⌄</span></div>
+    </div>
+  </div>
+
+  <!-- PANEL: CÔNG CỤ -->
+  <div id="panel-tools" class="sidebar-panel">
+    <div class="sidebar-header">
+      <h3>🔧 Công cụ</h3>
+      <button class="close-btn" onclick="closePanel('panel-tools')">✕</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Công cụ cơ bản</div>
+
+      <div class="tool-item" onclick="zoomIn()">
+        <div class="tool-icon">🔍</div>
+        <div class="tool-info">
+          <h4>Phóng to</h4>
+          <p>Đây là công cụ để phóng to</p>
+        </div>
+      </div>
+      <div class="tool-item" onclick="zoomOut()">
+        <div class="tool-icon">🔎</div>
+        <div class="tool-info">
+          <h4>Thu nhỏ</h4>
+          <p>Đây là công cụ để thu nhỏ</p>
+        </div>
+      </div>
+      <div class="tool-item" onclick="measureDistance()">
+        <div class="tool-icon">📏</div>
+        <div class="tool-info">
+          <h4>Đo khoảng cách</h4>
+          <p>Đo khoảng cách 2 điểm</p>
+        </div>
+      </div>
+      <div class="tool-item" onclick="measureArea()">
+        <div class="tool-icon">⬚</div>
+        <div class="tool-info">
+          <h4>Đo diện tích</h4>
+          <p>Đo diện tích của vùng</p>
+        </div>
+      </div>
+      <div class="tool-item" onclick="goToMyLocation()">
+        <div class="tool-icon">📍</div>
+        <div class="tool-info">
+          <h4>Vị trí của tôi</h4>
+          <p>Hiển thị và đánh dấu vị trí của bạn trên bản đồ</p>
+        </div>
+      </div>
+      <div class="tool-item" onclick="markLocation()">
+        <div class="tool-icon">🏁</div>
+        <div class="tool-info">
+          <h4>Đánh dấu vị trí</h4>
+          <p>Đánh dấu vị trí các điểm trên bản đồ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Công cụ nâng cao</div>
+      <div class="tool-item" onclick="planningAnalysis()">
+        <div class="tool-icon">📈</div>
+        <div class="tool-info">
+          <h4>Phân tích quy hoạch</h4>
+          <p>Phân tích xung đột quy hoạch, phân tích tính hợp lý của vị trí quy hoạch</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FLOAT BUTTONS -->
+  <div class="map-float-right">
+    <button class="float-btn" onclick="goToMyLocation()">
+      👤
+      <span class="tooltip">Vị trí của tôi</span>
+    </button>
+    <button class="float-btn" onclick="showToast('Tính năng đang phát triển')">
+      🔧
+      <span class="tooltip">Công cụ đo</span>
+    </button>
+    <button class="float-btn" onclick="togglePanel('panel-layers')">
+      🗂
+      <span class="tooltip">Lớp bản đồ</span>
+    </button>
+  </div>
+
+  <!-- ZOOM CONTROLS -->
+  <div class="map-zoom-ctrl">
+    <button class="zoom-btn" onclick="zoomIn()">+</button>
+    <button class="zoom-btn" onclick="zoomOut()">−</button>
+  </div>
+
+  <!-- CREDIT -->
+  <div class="map-credit">Hệ thống GIS – Xã Quốc Oai, Hà Nội</div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Additional tool functions
+  function measureDistance() {
+    showToast("Kích vào 2 điểm trên bản đồ để đo khoảng cách");
+  }
+  function measureArea() {
+    showToast("Kích vào các điểm trên bản đồ để đo diện tích");
+  }
+  function markLocation() {
+    showToast("Kích vào vị trí cần đánh dấu trên bản đồ");
+  }
+  function planningAnalysis() {
+    showToast("Đang khởi động công cụ phân tích quy hoạch...");
+  }
+
+  // Init map on load
+  document.addEventListener('DOMContentLoaded', function() {
+    initMap();
+  });
+</script>
+</body>
+</html>
